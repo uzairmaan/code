@@ -38,19 +38,25 @@ export function ServicePage({ service }: ServicePageProps) {
 
   return (
     <main className="bg-gray-50">
-      {/* Hero — real truck photo */}
-      <section className="relative flex min-h-[92svh] items-center overflow-hidden bg-gray-100">
-        <img
-          src={img}
-          alt={`${service.name} dispatch — glossy black ${service.name.toLowerCase()} above the clouds`}
-          className="absolute inset-0 h-full w-full object-cover"
-          fetchPriority="high"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/85 via-white/35 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/80 to-transparent" />
+      {/* Hero — real truck photo (stacked on mobile for legibility, overlaid on desktop) */}
+      <section className="relative md:flex md:min-h-[92svh] md:items-center md:overflow-hidden md:bg-gray-100">
+        {/* Image: a band on mobile, full-bleed behind the copy on desktop */}
+        <div className="relative h-[40vh] w-full md:absolute md:inset-0 md:h-full">
+          <img
+            src={img}
+            alt={`${service.name} dispatch — glossy black ${service.name.toLowerCase()} above the clouds`}
+            className="h-full w-full object-cover"
+            fetchPriority="high"
+          />
+          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-white/85 via-white/35 to-transparent md:block" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-40 bg-gradient-to-b from-white/80 to-transparent md:block" />
+          {/* mobile: fade the image into the content surface below */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-gray-50 to-transparent md:hidden" />
+        </div>
 
+        {/* Content: solid surface on mobile (fully legible), overlay on desktop */}
         <motion.div
-          className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-28 lg:px-8"
+          className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-14 pt-8 md:pb-0 md:pt-28 lg:px-8"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -65,28 +71,28 @@ export function ServicePage({ service }: ServicePageProps) {
           <motion.h1 variants={itemVariants} className="max-w-2xl font-clash text-5xl font-bold tracking-tight text-ink md:text-7xl">
             {service.name}
           </motion.h1>
-          <motion.p variants={itemVariants} className="mt-6 max-w-xl text-lg leading-relaxed text-gray-700 md:text-xl">
+          <motion.p variants={itemVariants} className="mt-5 max-w-xl text-lg leading-relaxed text-gray-700 md:mt-6 md:text-xl">
             {service.description}
           </motion.p>
 
-          <motion.div variants={itemVariants} className="mt-10 grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-3">
+          <motion.div variants={itemVariants} className="mt-8 grid max-w-2xl grid-cols-3 gap-3 md:mt-10 md:gap-4">
             {[
               { label: 'Avg Rate', value: `$${service.avgRate.toFixed(2)}/mi` },
               { label: 'Capacity', value: service.specs.capacity },
               { label: 'Turnaround', value: service.specs.turnAround },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-white/60 bg-white/70 p-4 backdrop-blur-sm">
-                <p className="text-[0.65rem] uppercase tracking-widest text-gray-500">{stat.label}</p>
-                <p className="mt-1 font-bold" style={{ color: service.accent }}>{stat.value}</p>
+              <div key={stat.label} className="rounded-xl border border-gray-200 bg-white p-3 md:border-white/60 md:bg-white/70 md:p-4 md:backdrop-blur-sm">
+                <p className="text-[0.6rem] uppercase tracking-widest text-gray-500 md:text-[0.65rem]">{stat.label}</p>
+                <p className="mt-1 text-sm font-bold leading-snug md:text-base" style={{ color: service.accent }}>{stat.value}</p>
               </div>
             ))}
           </motion.div>
 
-          <motion.div variants={itemVariants} className="mt-10 flex flex-wrap gap-4">
+          <motion.div variants={itemVariants} className="mt-8 flex flex-wrap gap-3 md:mt-10 md:gap-4">
             <Link href="/dispatch" className="rounded-full bg-ink px-6 py-3 font-medium text-white transition-colors hover:bg-ink-dark">
               Get Dispatched
             </Link>
-            <a href="#calculator" className="rounded-full bg-white/80 px-6 py-3 font-medium text-gray-800 backdrop-blur-sm transition-colors hover:bg-white">
+            <a href="#calculator" className="rounded-full border border-gray-200 bg-white px-6 py-3 font-medium text-gray-800 transition-colors hover:bg-gray-50 md:border-transparent md:bg-white/80 md:backdrop-blur-sm md:hover:bg-white">
               Estimate earnings
             </a>
           </motion.div>

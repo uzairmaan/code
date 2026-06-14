@@ -16,3 +16,10 @@ tsconfig.tsbuildinfo
 
 # Local-only Claude Code settings (keep .claude/skills tracked)
 .claude/settings.local.json
+
+# local test artifacts
+.shots/
+.shots2/
+.shots3/
+.mobtest.mjs
+.deskcheck.mjs
