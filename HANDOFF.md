@@ -1,82 +1,144 @@
-# Session Handoff — FreightFlow
+# HANDOFF: Content Rewrite Philosophy & PR #3 Closure
 
-> Purpose: let a **fresh Claude Code (web) session** continue this work without the
-> previous chat history. The old session ran in an ephemeral container whose
-> transcript is gone; everything that matters is captured here + in git.
->
-> **To resume:** start a new web session on branch
-> `claude/freightflow-dispatch-design-5029yx` and say:
-> _"Read HANDOFF.md and continue."_
+> **Status:** PR #3 (content rewrite) closed without merging. Newer code on laptop takes priority.  
+> **Date:** 2026-06-15  
+> **For:** Next session integrating laptop code
 
-## What this project is
+## Quick Context
 
-FreightFlow — a premium marketing site for a truck-dispatching business
-(semi-trucks, box trucks, hotshots). Adapted from the "SkyElite" private-jet
-landing-page aesthetic.
+The user revealed they have a fresher version of the codebase on their laptop that supersedes the work done in this session. **PR #3 was closed** without merging. This handoff captures the **philosophy and strategy** so the next session can integrate these concepts with the laptop code.
 
-- **Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind v3 ·
-  Framer Motion · GSAP/ScrollTrigger · Three.js · Lenis smooth scroll.
-- **Branch:** `claude/freightflow-dispatch-design-5029yx`
-- **PR:** #1 (draft) — https://github.com/uzairmaan/code/pull/1
-- **Deploy:** Vercel preview (auto on push) + GitHub Pages static export
-  (`GITHUB_PAGES=true npm run build` → `/out`, served under `/code`).
-- **Commands:** `npm run dev` · `npm run build` · `npm run type-check`.
+---
 
-## Design decisions that are settled (do not re-litigate)
+## The Rewrite Philosophy (CRITICAL)
 
-1. **Light theme is the keeper.** We tried reverting to the dark "midnight"
-   theme; the user rejected it. Keep the light premium look (gray-50 surfaces,
-   white cards, `#202A36` ink CTAs, Inter type, pill buttons).
-2. **Hero = composited still, not video.** The `.mp4` truck video was removed.
-   Current hero (`components/sections/hero-video.tsx`) layers a recolored
-   glossy-black truck over a desaturated cloudscape with animated amber
-   headlight glows + a slide-in/float entrance — deliberately matching the
-   jet hero's vibe (black aircraft on bright clouds, warm engine glow).
-3. **Aesthetic target:** clean, high-end, "luxury," jet-like. The user iterates
-   fast and judges by looking at the deployed preview, so ship something
-   viewable each round and screenshot-verify before claiming it works.
+### What to Remove (Everywhere)
+- **All rate/fee/stat language:** No `$2.87/mi`, `/mi`, `RPM`, `flat-percentage`, earnings projections
+- **Stat counters:** No "1,200+ loads", "240+ carriers", "287¢/mi average", "98% on-time"
+- **Earnings calculators:** Delete calculator components and income-estimation forms
+- **Fabricated personas:** NO "50-year veteran dispatcher" or "decades of experience" (user explicitly rejected this)
+- **Vanity metrics:** No "2,400+ carriers" with no substance
 
-## Current hero assets (committed, in `public/`)
+### What to Add (Everywhere)
+- **Honest, grounded credibility:** Frame everything around **real 10 years of dispatch experience** (company founded ~2016)
+- **Trust narratives:** Dispatcher who answers the phone, knows lanes, respects driver judgment, no forced loads, fair settlements
+- **Driver mindset:** Address owner-operator pain (load board hunting sucks, brokers disappear, detention claims buried, forced loads)
+- **Benefit language:** Not "earn more" but "focus on the road, not the phone"
+- **Honest velocity:** "This takes work; we're not magic. But we know the brokers and lanes so you don't hunt."
 
-- `hero-truck-black.webp` (41 KB) — glossy-black truck cutout, cool tint.
-  Made from a Pexels photo via `rembg` background removal + a PIL recolor
-  (gamma curve to crush midtones, slight blue tint). `.png` fallback alongside.
-- `hero-clouds.jpg` (96 KB) — Pexels sky, fully desaturated and lifted into a
-  milky gray-white range.
-- (Removed: `hero-truck.mp4`, `hero-truck-poster.jpg`.)
+**KEY INSIGHT:** Owner-operators respect **honesty + competence** over hype. Ten real years beats fabricated fifty every time.
 
-## The pending task (why the new session exists)
+---
 
-Build a **3D scroll-cinematic, multi-section site** for FreightFlow:
+## Specific Changes Attempted in PR #3
 
-- Use the **`scroll-cinematic` skill** (uploaded to the account; should be
-  available in a fresh session — verify it appears in the skills list).
-- Use the **Higgsfield MCP** (added as a connector; verify its tools are
-  searchable via ToolSearch, e.g. query "higgsfield video") to generate a
-  **high-end cinematic clip + two 3D clips at 1080p**.
-- **Slice the clips into scroll frames** and drive them on scroll (canvas
-  frame-scrub, Apple-style), wired into a polished, branded, multi-section
-  layout that matches the existing FreightFlow look.
+### 1. Homepage Hero Subline
+- **Old:** "Your miles deserve better rates"  
+- **New:** "A dispatcher who answers the phone, knows the lanes, and treats your truck like it's their own."
 
-### Why it couldn't be done in the previous session
-That container was created **before** the skill and connector were added in the
-web dashboard. Web sessions load skills + MCP connectors **once at startup** and
-don't hot-reload — so they were absent. A fresh environment fixes this.
+### 2. Trust Pillars (Replacing Stats Band)
+Replaced 1,200 loads / 240 carriers / 287¢/mi / 98% on-time with:
+- **24/7 Dedicated Dispatch** — Phone answered, problems solved while you drive
+- **No Forced Loads** — See details, you accept or pass
+- **Fair Settlement** — No mysterious deductions, everything on the table
+- **Real Dispatcher Expertise** — Person, not bot; knows detention, HOS, broker reality
 
-### First steps for the new session
-1. Confirm tooling is actually present: check the skills list for
-   `scroll-cinematic`, and run `ToolSearch` for "higgsfield". If either is still
-   missing, the connector/skill didn't propagate — tell the user before proceeding.
-2. Skim `FREIGHTFLOW_PROJECT_PLAN.md` and the current homepage sections in
-   `components/sections/` to match branding.
-3. Generate the clips, slice to frames, build the scroll experience.
+### 3. NEW: Dedicated Lanes Section (Homepage)
+Explain consistent, repeating freight routes (not load-board hunting).
+- Intro + 4 real lane examples (Regional Produce, Automotive Parts, Retail, Food & Beverage)
+- "How dedicated lanes work" 4-step explainer
 
-### Environment caveats (fresh container resets these)
-- Re-install if you need them: Playwright browser
-  (`npx playwright install chromium`), and `pip install pillow rembg onnxruntime`
-  for any image work. These are NOT persisted across sessions.
-- Anything in git (the branch, `public/` assets, these docs) **is** persisted.
+### 4. Service Pages (Semis / Box Trucks / Hotshots)
+- **Removed:** Rate calculator component
+- **Added:** "Why This Works" narrative (3-4 honest paragraphs per service, 10-year grounded)
+- **Semis:** Display equipment types (**Van, Reefer, Flatbed, Stepdeck, Power-Only**)
 
-## Verified working
-- `npm run build` passes (all 10 routes prerender).
-- Latest Vercel deploy of the current hero is "Ready."
+#### Service Stories (10-Year Framing)
+**Semis:** "The load board is crowded, best freight gone before you dial, half the brokers vanish. We spent ten years building dispatch right..."
+
+**Box Trucks:** "Box truck looks easy until reality hits: feast/famine, nickel-and-dime stops, empty miles kill margin. Winners don't chase one-offs; they run a route..."
+
+**Hotshots:** "Premium moves pay, but brokers don't give expedited freight to names they've never heard. Takes years to earn that trust. We have..."
+
+### 5. How Dispatch Works (4-Step Process)
+- **Step 1:** "We Get to Know You" (not "Sign Up")
+- **Step 2:** "We Work the Phones" (not "Hunt Loads")
+- **Step 3:** "You Drive" (unchanged)
+- **Step 4:** "You Keep Rolling" (not "Get Paid" — removed fee language)
+
+### 6. Results Page: Carrier Spotlights (not earnings board)
+Replace fake earnings/RPM board with real carrier profiles:
+- Name, equipment, experience, story, benefit
+- **No rate or earnings data**
+
+### 7. Updated Testimonials
+- **Removed:** Earnings metrics (+38% gross, 15 loads/week, +52% earnings)
+- **Added:** Benefit-focused quotes (professional partnership, peace of mind, real support)
+
+### 8. Contact Section
+- **Old:** Generic "Get Started"
+- **New:** "Talk to a Real Dispatcher" + "No call centers, no runaround. Real person 24/7."
+
+### 9. Closing CTA
+- **Old:** "Join 2,400+ carriers. Better loads. Better rates. Better life."
+- **New:** "Done with load board hunting. Ready for a dispatcher who answers the phone? Let's go."
+
+### 10. SEO/Metadata (`app/layout.tsx`)
+- Richer title templates, keywords, OpenGraph, Twitter card, canonical, robots
+- **JSON-LD Schema:** Organization (LocalBusiness, founded 2016) + Service + FAQPage (trust-focused)
+- Keywords: dispatch service, owner-operator, no forced loads, dedicated lanes, equipment types
+
+### 11. Data Structure (`lib/service-data.ts`)
+**Removed:** `avgRate`, `rpmAvg`, `rateRange`  
+**Added:** `keyBenefit`, `story` (heading + paragraphs), `equipmentTypes` (Semis)
+
+---
+
+## Deleted Components (Orphaned, Contained Fake Rates)
+- `components/rate-calculator.tsx`
+- `components/dispatch-wizard/step1-truck-selection.tsx`
+- `components/sections/hero-interactive.tsx`
+- `components/sections/hero.tsx`
+- `components/sections/stats-band.tsx`
+- `components/sections/services-preview.tsx`
+- `components/sections/testimonials-teaser.tsx`
+
+(None were rendered; safe to delete.)
+
+---
+
+## Files Rewritten (Reference for Merging with Laptop Code)
+
+**Components:** `interactive-stats.tsx`, `service-page.tsx`, `how-dispatch-works.tsx`, `closing-cta.tsx`, `contact-section.tsx`, `testimonials-carousel.tsx`, `hero-video.tsx`, `interactive-services.tsx` + **NEW** `dedicated-lanes.tsx`
+
+**Data:** `lib/service-data.ts` (interface + 3 services)
+
+**Pages:** `app/layout.tsx` (metadata + JSON-LD), `app/page.tsx` (DedicatedLanes), `app/results/page.tsx` (Spotlights), `app/dispatch/page.tsx`
+
+---
+
+## Next Session: Integration Checklist
+
+1. **Merge laptop code into main** (supersedes PR #3)
+2. **Apply philosophy** to laptop code:
+   - Grep for rate/fee/stat remnants; remove or rewrite
+   - Add trust narratives if missing
+   - Add Dedicated Lanes section if missing
+   - Add equipment types to Semis if missing
+3. **Update SEO metadata** per JSON-LD pattern
+4. **Build & verify:** `npm run build` (all 10 routes), `npm run type-check`
+5. **Screenshot-verify:** homepage, service pages, results page
+6. **Collect real carrier testimonials** to swap in for placeholders
+
+---
+
+## Key Questions for Next Session
+
+1. Does laptop code have different Dedicated Lanes implementation? Use it.
+2. Are real carrier spotlights ready? Integrate them.
+3. Different equipment-types display for Semis? Use it.
+4. Should "Why This Works" narrative be a separate styled component or inline?
+
+---
+
+**Remember:** The philosophy is sound. The execution just needs to merge with the fresher code. Ten real years, honest dispatch, driver-first language. That's the north star.
