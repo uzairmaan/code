@@ -34,8 +34,8 @@ export function ContactSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl font-clash font-bold mb-4">Get in Touch</h2>
-          <p className="text-lg text-gray-600">Our dispatch team is available 24/7 to answer your questions.</p>
+          <h2 className="text-5xl font-clash font-bold mb-4">Talk to a Real Dispatcher</h2>
+          <p className="text-lg text-gray-600">No call centers, no runaround. A real person who knows freight, available 24/7.</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12">

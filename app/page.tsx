@@ -2,6 +2,7 @@ import React from 'react'
 import { HeroVideo } from '@/components/sections/hero-video'
 import { InteractiveServices } from '@/components/sections/interactive-services'
 import { HowDispatchWorks } from '@/components/sections/how-dispatch-works'
+import { DedicatedLanes } from '@/components/sections/dedicated-lanes'
 import { LogoMarquee } from '@/components/sections/logo-marquee'
 import { InteractiveStats } from '@/components/sections/interactive-stats'
 import { TestimonialsCarousel } from '@/components/sections/testimonials-carousel'
@@ -14,6 +15,7 @@ export default function Home() {
       <HeroVideo />
       <InteractiveServices />
       <HowDispatchWorks />
+      <DedicatedLanes />
       <LogoMarquee />
       <InteractiveStats />
       <TestimonialsCarousel />

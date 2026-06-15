@@ -36,7 +36,7 @@ export function ClosingCTA() {
           </h2>
 
           <p className="text-xl text-gray-600 mb-10 leading-relaxed">
-            Join 2,400+ professional carriers. Better loads. Better rates. Better life.
+            Done with load board hunting. Ready for a dispatcher who actually picks up the phone? Let's go.
           </p>
 
           <motion.div

@@ -208,19 +208,48 @@ export function DispatchWizard({ onSuccess }: DispatchWizardProps) {
       case 4:
         return (
           <motion.div key="step4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <h2 className="text-2xl font-clash font-bold mb-6">Your Goals</h2>
+            <h2 className="text-2xl font-clash font-bold mb-6">Your Preferences</h2>
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-semibold mb-3">Target Weekly Gross: ${formData.targetWeeklyGross}</label>
-                <input
-                  type="range"
-                  min="500"
-                  max="10000"
-                  step="100"
-                  {...register('targetWeeklyGross', { valueAsNumber: true })}
-                  className="w-full h-2 rounded-lg appearance-none cursor-pointer"
-                  style={{ background: 'linear-gradient(to right, #FF8A00, #FF8A00) no-repeat' }}
-                />
+                <label className="block text-sm font-semibold mb-3">What matters most to you?</label>
+                <div className="grid grid-cols-1 gap-3">
+                  {['consistent-loads', 'premium-rates', 'home-time', 'flex-schedule'].map((pref) => (
+                    <button
+                      key={pref}
+                      onClick={() => setValue('targetWeeklyGross', pref === 'consistent-loads' ? 2000 : pref === 'premium-rates' ? 3000 : pref === 'home-time' ? 1500 : 2500)}
+                      className="p-3 rounded-lg border-2 transition-all text-left"
+                      style={{
+                        borderColor:
+                          (pref === 'consistent-loads' && formData.targetWeeklyGross === 2000) ||
+                          (pref === 'premium-rates' && formData.targetWeeklyGross === 3000) ||
+                          (pref === 'home-time' && formData.targetWeeklyGross === 1500) ||
+                          (pref === 'flex-schedule' && formData.targetWeeklyGross === 2500)
+                            ? '#FF8A00'
+                            : 'rgba(0,0,0,0.12)',
+                        backgroundColor:
+                          (pref === 'consistent-loads' && formData.targetWeeklyGross === 2000) ||
+                          (pref === 'premium-rates' && formData.targetWeeklyGross === 3000) ||
+                          (pref === 'home-time' && formData.targetWeeklyGross === 1500) ||
+                          (pref === 'flex-schedule' && formData.targetWeeklyGross === 2500)
+                            ? 'rgba(255,138,0,0.05)'
+                            : 'transparent',
+                      }}
+                    >
+                      <div className="font-semibold">
+                        {pref === 'consistent-loads' && '✓ Consistent Loads'}
+                        {pref === 'premium-rates' && '✓ Better-Paying Freight'}
+                        {pref === 'home-time' && '✓ More Home Time'}
+                        {pref === 'flex-schedule' && '✓ Flexible Schedule'}
+                      </div>
+                      <div className="text-xs text-gray-600 mt-1">
+                        {pref === 'consistent-loads' && 'Regular routes, predictable freight'}
+                        {pref === 'premium-rates' && 'Expedited and specialty freight that pays for the urgency'}
+                        {pref === 'home-time' && 'Regional runs, more days at home'}
+                        {pref === 'flex-schedule' && 'Work when you want, load selection on your terms'}
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div>

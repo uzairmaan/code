@@ -7,8 +7,8 @@ import { ScrollReveal } from '@/components/scroll-reveal'
 const steps = [
   {
     number: '01',
-    title: 'Sign Up',
-    description: 'Create your carrier profile in minutes with your MC/DOT info. No setup fees, no contracts.',
+    title: 'We Get to Know You',
+    description: 'Tell us your equipment, your lanes, and how you like to run. A real conversation, not a form to file away.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-6 w-6">
         <path strokeLinecap="round" d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 14a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7z" />
@@ -17,8 +17,8 @@ const steps = [
   },
   {
     number: '02',
-    title: 'We Hunt Loads',
-    description: 'Your dispatcher works the boards and broker relationships to line up the best-paying freight.',
+    title: 'We Work the Phones',
+    description: 'Your dispatcher hunts the brokers we trust and the lanes that make sense. You see the details before you ever commit.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-6 w-6">
         <path strokeLinecap="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0z" />
@@ -28,7 +28,7 @@ const steps = [
   {
     number: '03',
     title: 'You Drive',
-    description: 'Run the load with 24/7 dispatch support. We handle check calls, detention, and lumper issues.',
+    description: 'Run the load with 24/7 dispatch behind you. We handle the check calls, the detention, and the lumper headaches.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-6 w-6">
         <path strokeLinecap="round" d="M3 8h10v8H3zM13 10h3.6l2.4 3v3h-6M6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />
@@ -37,8 +37,8 @@ const steps = [
   },
   {
     number: '04',
-    title: 'You Get Paid',
-    description: 'Clean paperwork means fast settlements. Transparent flat-percentage fee, nothing hidden.',
+    title: 'You Keep Rolling',
+    description: 'Clean paperwork, no surprises, and the next load lined up before this one is unloaded. Less time hunting, more time hauling.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-6 w-6">
         <path strokeLinecap="round" d="M12 6v12m4-9.5C16 7 14.2 6 12 6s-4 1-4 2.75 1.5 2.4 4 2.75 4 1.2 4 2.75S14.2 17 12 17s-4-1-4-2.5" />

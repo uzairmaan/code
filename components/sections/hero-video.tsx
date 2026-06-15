@@ -42,7 +42,7 @@ export function HeroVideo() {
           </h1>
 
           <p className="text-lg md:text-xl text-gray-600 mt-6 mb-6 max-w-2xl mx-auto">
-            Your miles deserve better rates.
+            A dispatcher who answers the phone, knows the lanes, and treats your truck like it's their own.
           </p>
 
           <div className="flex items-center justify-center gap-4">

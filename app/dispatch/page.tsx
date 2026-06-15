@@ -56,8 +56,8 @@ export default function DispatchPage() {
               <p className="font-bold capitalize">{submittedData.truckType.replace('-', ' ')}</p>
             </motion.div>
             <motion.div className="glass rounded-lg p-4 border border-amber/30" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-              <p className="text-sm text-gray-600 mb-1">Target Weekly</p>
-              <p className="font-bold">${submittedData.targetWeeklyGross.toLocaleString()}</p>
+              <p className="text-sm text-gray-600 mb-1">Home Time Preference</p>
+              <p className="font-bold capitalize">{submittedData.homeTimePreference}</p>
             </motion.div>
           </div>
 
@@ -110,7 +110,7 @@ export default function DispatchPage() {
             Get Dispatched
           </h1>
           <p className="text-xl text-gray-600">
-            Join 2,400+ carriers earning premium rates with FreightFlow. Complete your application in 5 minutes.
+            Tell us about your operation and we'll match you with a dispatcher who knows your equipment and your lanes. Takes about 5 minutes.
           </p>
         </div>
 

@@ -24,8 +24,9 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   }
 
   return {
-    title: `${service.name} Dispatch | FreightFlow`,
+    title: `${service.name} Dispatch`,
     description: service.description,
+    alternates: { canonical: `/services/${slug}` },
     openGraph: {
       title: `${service.name} Dispatch | FreightFlow`,
       description: service.description,

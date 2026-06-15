@@ -10,9 +10,8 @@ const services = [
     id: 'semis',
     name: 'Semi-Trucks',
     color: '#FF8A00',
-    description: 'Long-haul OTR dispatch for dry van, reefer, and flatbed power units.',
-    rate: '$2.87/mi',
-    rateLabel: 'avg negotiated',
+    description: 'Long-haul OTR dispatch for van, reefer, flatbed, stepdeck, and power-only units.',
+    benefit: 'Load quality you can trust',
     icon: (
       <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="h-10 w-14">
         <path strokeLinecap="round" strokeLinejoin="round" d="M2 5h16v12H2zM18 9h6l4 4v4h-10M7 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM23 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
@@ -23,9 +22,8 @@ const services = [
     id: 'box-trucks',
     name: '26-ft Box Trucks',
     color: '#22D3EE',
-    description: 'Regional runs and expedited LTL freight for non-CDL box trucks.',
-    rate: '$1.95/mi',
-    rateLabel: 'avg negotiated',
+    description: 'Regional and local runs for non-CDL box trucks and sprinter vans.',
+    benefit: 'More consistent loads',
     icon: (
       <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="h-10 w-14">
         <path strokeLinecap="round" strokeLinejoin="round" d="M2 4h18v13H2zM20 9h5l3 4v4h-8M8 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM24 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 8h10" />
@@ -36,9 +34,8 @@ const services = [
     id: 'hotshots',
     name: 'Hotshots',
     color: '#EF4444',
-    description: 'Expedited time-critical freight for gooseneck and flatbed trailers.',
-    rate: '$4.50/mi',
-    rateLabel: 'expedited avg',
+    description: 'Expedited time-critical freight for gooseneck, flatbed, and specialty equipment.',
+    benefit: 'Premium freight demand',
     icon: (
       <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" strokeWidth={1.6} className="h-10 w-14">
         <path strokeLinecap="round" strokeLinejoin="round" d="M2 8h10v7H2zM12 10h5l3-5h4M12 15h16v-3M9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM25.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
@@ -60,7 +57,7 @@ export function InteractiveServices() {
             <h2 className="mt-3 font-clash text-4xl font-bold md:text-5xl">Pick your lane.</h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-gray-600">
-            Three fleets, one promise: your truck never sits. Dedicated dispatcher, no forced loads, flat percentage.
+            Three fleets, one promise: your truck never sits. Dedicated dispatcher, no forced loads, transparent partnership.
           </p>
         </ScrollReveal>
 
@@ -97,10 +94,9 @@ export function InteractiveServices() {
 
                   <div className="mt-auto flex items-end justify-between pt-8">
                     <div>
-                      <p className="font-mono text-2xl font-bold" style={{ color: service.color }}>
-                        {service.rate}
+                      <p className="text-sm font-semibold" style={{ color: service.color }}>
+                        {service.benefit}
                       </p>
-                      <p className="mt-1 text-xs text-gray-500">{service.rateLabel}</p>
                     </div>
                     <motion.span
                       className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-gray-600 transition-colors group-hover:border-transparent"

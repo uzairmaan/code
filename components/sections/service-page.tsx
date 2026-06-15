@@ -3,7 +3,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { ServiceData } from '@/lib/service-data'
-import { RateCalculator } from '@/components/rate-calculator'
 import { TruckSpecDiagram } from '@/components/truck-spec-diagram'
 import { FAQAccordion } from '@/components/faq-accordion'
 import { ComparisonReveal } from '@/components/comparison-reveal'
@@ -68,16 +67,16 @@ export function ServicePage({ service }: ServicePageProps) {
             {service.description}
           </motion.p>
 
-          {/* Quick Stats */}
+          {/* Key Benefits */}
           <motion.div variants={itemVariants} className="grid sm:grid-cols-3 gap-6 mt-12">
             {[
-              { label: 'Avg Rate', value: `$${service.avgRate.toFixed(2)}/mi`, color: service.accent },
-              { label: 'Load Capacity', value: service.specs.capacity, color: service.accent },
-              { label: 'Service Area', value: service.specs.lanes, color: service.accent },
+              { label: 'Capacity', value: service.specs.capacity },
+              { label: 'Service Area', value: service.specs.lanes },
+              { label: 'Turnaround', value: service.specs.turnAround },
             ].map((stat, idx) => (
               <div key={idx} className="glass rounded-lg p-4 border" style={{ borderColor: `${service.accent}33` }}>
                 <p className="text-xs uppercase tracking-widest text-gray-600 mb-2">{stat.label}</p>
-                <p className="font-bold" style={{ color: stat.color }}>
+                <p className="font-bold" style={{ color: service.accent }}>
                   {stat.value}
                 </p>
               </div>
@@ -104,26 +103,59 @@ export function ServicePage({ service }: ServicePageProps) {
             accent={service.accent}
             truckType={service.id === 'semis' ? 'semi' : service.id === 'box-trucks' ? 'box' : 'hotshot'}
           />
+
+          {/* Equipment Types for Semis */}
+          {service.id === 'semis' && service.equipmentTypes && (
+            <motion.div variants={itemVariants} className="mt-16">
+              <h3 className="text-2xl font-clash font-bold mb-6">Equipment We Dispatch</h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {service.equipmentTypes.map((equipment, idx) => (
+                  <div
+                    key={idx}
+                    className="glass rounded-lg p-4 text-center border transition-all"
+                    style={{ borderColor: `${service.accent}33` }}
+                  >
+                    <p className="font-semibold text-gray-800">{equipment}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
         </motion.div>
       </section>
 
-      {/* Rate Calculator Section */}
+      {/* From the Road — narrative story */}
       <section className="py-24 px-4 bg-gradient-to-b from-gray-50 to-white">
         <motion.div
-          className="container mx-auto max-w-4xl"
+          className="container mx-auto max-w-3xl"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
         >
-          <motion.h2 variants={itemVariants} className="text-4xl font-clash font-bold mb-4">
-            Earnings Calculator
-          </motion.h2>
-          <motion.p variants={itemVariants} className="text-lg text-gray-600 mb-12">
-            See what you could earn with FreightFlow
+          <motion.p
+            variants={itemVariants}
+            className="font-mono text-xs uppercase tracking-[0.3em] mb-3"
+            style={{ color: service.accent }}
+          >
+            {service.story.heading}
           </motion.p>
-
-          <RateCalculator avgRate={service.avgRate} accent={service.accent} />
+          <motion.div
+            variants={itemVariants}
+            className="w-12 h-1 rounded-full mb-10"
+            style={{ backgroundColor: service.accent }}
+          />
+          <div className="space-y-6">
+            {service.story.paragraphs.map((paragraph, idx) => (
+              <motion.p
+                key={idx}
+                variants={itemVariants}
+                className={`leading-relaxed text-gray-700 ${idx === 0 ? 'text-xl md:text-2xl font-clash font-medium text-gray-900' : 'text-lg'}`}
+              >
+                {paragraph}
+              </motion.p>
+            ))}
+          </div>
         </motion.div>
       </section>
 
@@ -209,10 +241,10 @@ export function ServicePage({ service }: ServicePageProps) {
           viewport={{ once: true }}
         >
           <motion.h2 variants={itemVariants} className="text-4xl font-clash font-bold mb-6">
-            Ready to Get Dispatched?
+            Ready to Stop Hunting Loads?
           </motion.h2>
           <motion.p variants={itemVariants} className="text-lg text-gray-600 mb-10">
-            Join {service.name === 'Semi-Trucks' ? '1,200+' : '800+'} carriers earning premium rates with FreightFlow.
+            Professional dispatchers, honest brokers, and freight that pencils out. Let's get you working.
           </motion.p>
 
           <motion.div variants={itemVariants}>

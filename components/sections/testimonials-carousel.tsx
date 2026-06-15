@@ -8,24 +8,24 @@ const testimonials = [
     name: 'Marcus Johnson',
     company: 'Johnson Semi-Trucking',
     service: 'Semi-Trucks',
-    quote: 'Went from averaging $1,900/week to $2,600. The dispatch quality is unreal.',
-    metric: '+38% weekly gross',
+    quote: 'Finally found a dispatcher who actually answers the phone and knows the lanes. No more hunting, just professional freight.',
+    benefit: 'Professional partnership',
     rating: 5,
   },
   {
     name: 'Sarah Chen',
     company: 'Chen & Partners Logistics',
     service: 'Box Trucks',
-    quote: 'No more dead miles. Every load is profitable and well-planned.',
-    metric: '15 loads/week avg',
+    quote: 'I can focus on driving. The dispatcher handles all the broker calls and paperwork. That alone is worth it.',
+    benefit: 'Peace of mind',
     rating: 5,
   },
   {
     name: 'James Rodriguez',
     company: 'Rodriguez Hotshot Services',
     service: 'Hotshots',
-    quote: 'Premium rates and consistent dispatch. This is what I was looking for.',
-    metric: '+52% weekly earnings',
+    quote: "Been doing this 15 years and I've never had more reliable support. When I call, someone answers. Every time.",
+    benefit: 'Real support',
     rating: 5,
   },
 ]
@@ -50,8 +50,8 @@ export function TestimonialsCarousel() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-5xl font-clash font-bold mb-4">Carriers Are Earning More</h2>
-          <p className="text-lg text-gray-600">Real results from carriers using FreightFlow</p>
+          <h2 className="text-5xl font-clash font-bold mb-4">Carriers Are Doing Better</h2>
+          <p className="text-lg text-gray-600">Real feedback from real owner-operators</p>
         </motion.div>
 
         {/* Carousel */}
@@ -85,10 +85,10 @@ export function TestimonialsCarousel() {
               <p className="text-sm text-gray-600">{testimonials[activeIdx].company}</p>
             </div>
 
-            {/* Metric */}
+            {/* Benefit */}
             <div className="flex items-center justify-between">
               <span className="text-sm text-gray-600">{testimonials[activeIdx].service}</span>
-              <span className="text-amber font-bold">{testimonials[activeIdx].metric}</span>
+              <span className="text-amber font-bold">→ {testimonials[activeIdx].benefit}</span>
             </div>
           </motion.div>
           </AnimatePresence>

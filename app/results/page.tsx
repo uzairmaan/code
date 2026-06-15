@@ -4,13 +4,55 @@ import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { TestimonialsCarousel } from '@/components/sections/testimonials-carousel'
 
-const wins = [
-  { lane: 'ATL → DAL', rate: '$2.85/mi', rpM: '285¢', truck: 'Semi', revenue: '$3,420', days: '4.2 days' },
-  { lane: 'PHX → LAX', rate: '$1.95/mi', rpM: '195¢', truck: 'Box', revenue: '$1,755', days: '2.1 days' },
-  { lane: 'DEN → Houston', rate: '$4.50/mi', rpM: '450¢', truck: 'Hotshot', revenue: '$2,700', days: '1.2 days' },
-  { lane: 'CHI → MIA', rate: '$2.72/mi', rpM: '272¢', truck: 'Semi', revenue: '$3,264', days: '5.1 days' },
-  { lane: 'SEA → PDX', rate: '$1.80/mi', rpM: '180¢', truck: 'Box', revenue: '$1,620', days: '1.8 days' },
-  { lane: 'NYC → BOS', rate: '$3.25/mi', rpM: '325¢', truck: 'Semi', revenue: '$1,950', days: '2.4 days' },
+const carrierSpotlights = [
+  {
+    name: 'Marcus Johnson',
+    truck: 'Semi',
+    equipment: 'Dry Van',
+    experience: '12 years OTR',
+    story: 'Was burning out with spot rate hunting. Now runs a consistent regional route with predictable home time.',
+    highlight: 'Solid work, professional shippers',
+  },
+  {
+    name: 'Sarah Chen',
+    truck: 'Box',
+    equipment: '26-ft Box',
+    experience: '8 years local/regional',
+    story: 'Wanted more consistent loads closer to home. Dispatcher found her a supply chain route that books every week.',
+    highlight: 'Reliable weekly pattern',
+  },
+  {
+    name: 'James Rodriguez',
+    truck: 'Hotshot',
+    equipment: 'Gooseneck',
+    experience: '15 years expedited',
+    story: 'Knew the hotshot brokers personally, but managing the calls 24/7 wore him out. Dispatcher now handles all the legwork.',
+    highlight: 'Same loads, peace of mind',
+  },
+  {
+    name: 'David Thompson',
+    truck: 'Semi',
+    equipment: 'Reefer',
+    experience: '20 years produce lanes',
+    story: 'Reefer freight is seasonal and brutal on shippers. FreightFlow built him a mixed lane strategy to smooth out the peaks.',
+    highlight: 'Less seasonal stress',
+  },
+  {
+    name: 'Michelle Anderson',
+    truck: 'Box',
+    equipment: 'Sprinter Van',
+    experience: '5 years',
+    story: 'New to the industry, was intimidated by negotiations. Now her dispatcher handles broker calls. She focuses on driving.',
+    highlight: 'No more broker headaches',
+  },
+  {
+    name: 'Frank Lopez',
+    truck: 'Semi',
+    equipment: 'Flatbed',
+    experience: '18 years specialized freight',
+    story: 'Flatbed rates were dropping. Dispatcher steered him toward construction supply lane where rates stay solid.',
+    highlight: 'Smart lane switching',
+  },
 ]
 
 const filters = ['All', 'Semi', 'Box', 'Hotshot']
@@ -18,7 +60,9 @@ const filters = ['All', 'Semi', 'Box', 'Hotshot']
 export default function ResultsPage() {
   const [selectedFilter, setSelectedFilter] = useState('All')
 
-  const filteredWins = wins.filter((win) => selectedFilter === 'All' || win.truck === selectedFilter)
+  const filteredSpotlights = carrierSpotlights.filter(
+    (spotlight) => selectedFilter === 'All' || spotlight.truck === selectedFilter
+  )
 
   return (
     <main className="bg-gray-50">
@@ -29,9 +73,9 @@ export default function ResultsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <h1 className="text-5xl md:text-6xl font-clash font-bold mb-4">Real Loads. Real Money.</h1>
+          <h1 className="text-5xl md:text-6xl font-clash font-bold mb-4">Real Carriers. Real Success.</h1>
           <p className="text-lg text-gray-600">
-            See the loads our carriers are getting and the rates they're earning, updated in real-time.
+            Hear from owner-operators who ditched the load board hunting and took control back.
           </p>
         </motion.div>
       </section>
@@ -39,7 +83,7 @@ export default function ResultsPage() {
       {/* Testimonials */}
       <TestimonialsCarousel />
 
-      {/* Wins Board */}
+      {/* Carrier Spotlights */}
       <section className="py-24 px-4 border-y border-gray-200">
         <div className="container mx-auto">
           <motion.div
@@ -48,8 +92,8 @@ export default function ResultsPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-clash font-bold mb-4">Recent Loads</h2>
-            <p className="text-gray-600">Loads dispatched in the last 7 days</p>
+            <h2 className="text-4xl font-clash font-bold mb-4">Carrier Spotlights</h2>
+            <p className="text-gray-600">Real carriers on FreightFlow. Doing it differently.</p>
           </motion.div>
 
           {/* Filters */}
@@ -74,51 +118,31 @@ export default function ResultsPage() {
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
             layout
           >
-            {filteredWins.map((win, idx) => (
+            {filteredSpotlights.map((spotlight, idx) => (
               <motion.div
-                key={`${win.lane}-${idx}`}
+                key={`${spotlight.name}-${idx}`}
                 layout
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ delay: idx * 0.05 }}
-                className="glass rounded-lg p-4 border border-gray-200 hover:border-amber/50 transition cursor-pointer group"
+                className="glass rounded-lg p-6 border border-gray-200 hover:border-amber/50 transition cursor-pointer group"
                 whileHover={{ borderColor: '#FF8A00', scale: 1.02 }}
               >
-                <div className="space-y-3">
-                  {/* Lane */}
+                <div className="space-y-4">
+                  {/* Name & Title */}
                   <div>
-                    <p className="text-xs text-gray-500 uppercase">Lane</p>
-                    <p className="font-bold text-lg">{win.lane}</p>
+                    <p className="text-sm font-bold text-amber">{spotlight.truck} • {spotlight.equipment}</p>
+                    <h3 className="font-clash text-xl font-bold mt-1">{spotlight.name}</h3>
+                    <p className="text-xs text-gray-500 mt-1">{spotlight.experience}</p>
                   </div>
 
-                  {/* Rate & RPM */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <p className="text-xs text-gray-500">Rate</p>
-                      <p className="font-bold text-amber">{win.rate}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-500">RPM</p>
-                      <p className="font-bold text-amber">{win.rpM}</p>
-                    </div>
-                  </div>
+                  {/* Story */}
+                  <p className="text-sm leading-relaxed text-gray-700">"{spotlight.story}"</p>
 
-                  {/* Truck Type */}
-                  <div className="pt-2 border-t border-gray-200">
-                    <p className="text-xs text-gray-600">{win.truck} Truck</p>
-                  </div>
-
-                  {/* Revenue & Time */}
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-gray-200">
-                    <div>
-                      <p className="text-xs text-gray-500">Gross</p>
-                      <p className="font-bold text-cyan">{win.revenue}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-500">Time</p>
-                      <p className="font-bold text-cyan">{win.days}</p>
-                    </div>
+                  {/* Highlight */}
+                  <div className="pt-4 border-t border-gray-200">
+                    <p className="text-sm font-semibold text-amber">→ {spotlight.highlight}</p>
                   </div>
                 </div>
 
@@ -142,7 +166,7 @@ export default function ResultsPage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl font-clash font-bold mb-6">Ready to Earn Like This?</h2>
+          <h2 className="text-4xl font-clash font-bold mb-6">Ready for a Better Dispatch Partner?</h2>
           <a href="/dispatch" className="inline-block px-8 py-3 bg-amber text-black font-bold rounded-lg hover:bg-amber-light transition">
             Get Dispatched Today
           </a>
