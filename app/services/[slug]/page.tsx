@@ -22,7 +22,16 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: `${service.name} Dispatch`,
     description: service.description,
-    keywords: [`${service.name} dispatch`, `${service.name} dispatcher`, service.subtitle, 'owner operator dispatch', 'truck dispatch service'],
+    keywords: [
+      `${service.name} dispatch`,
+      `${service.name} dispatch service`,
+      `${service.name} dispatcher`,
+      'owner operator dispatch',
+      'truck dispatch service',
+      'no forced loads dispatch',
+      'dedicated lanes dispatcher',
+      ...(service.equipmentTypes ? service.equipmentTypes.map((e) => `${e.toLowerCase()} dispatch`) : []),
+    ],
     alternates: { canonical: `/services/${slug}` },
     openGraph: {
       title: `${service.name} Dispatch | FreightFlow`,
@@ -45,7 +54,7 @@ export default async function ServicePageRoute({ params }: ServicePageProps) {
     '@id': `${SITE_URL}/services/${slug}#service`,
     name: `${service.name} Dispatch`,
     serviceType: service.subtitle,
-    description: `${service.description} Average negotiated rate ~$${service.avgRate.toFixed(2)}/mi (range $${service.rateRange.min.toFixed(2)}–$${service.rateRange.max.toFixed(2)}/mi). Typical freight: ${service.specs.typical}. Service area: ${service.specs.lanes}.`,
+    description: `${service.description} ${service.keyBenefit}. Typical freight: ${service.specs.typical}. Service area: ${service.specs.lanes}. No forced loads — you see every load and decide. Ten years of dispatch experience since 2016.`,
     provider: { '@id': `${SITE_URL}/#organization` },
     areaServed: { '@type': 'Country', name: 'United States' },
     image: `${SITE_URL}/services/${slug}.jpg`,

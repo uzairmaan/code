@@ -24,3 +24,6 @@ tsconfig.tsbuildinfo
 .mobtest.mjs
 .deskcheck.mjs
 .herotest.mjs
+.shot.mjs
+COMPETITOR-REPORT.md
+CONTENT_REWRITE_PROMPT.md

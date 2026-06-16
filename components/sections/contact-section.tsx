@@ -1,164 +1,123 @@
 'use client'
 
 import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { MagneticButton } from '@/components/ui/magnetic-button'
+
+const info = [
+  { label: 'Call', value: '+1 (800) 555-1234', href: 'tel:+18005551234' },
+  { label: 'Email', value: 'dispatch@freightflow.com', href: 'mailto:dispatch@freightflow.com' },
+  { label: 'Hours', value: '24/7 — a person, not a queue', href: null },
+]
+
+const nextSteps = [
+  'A real dispatcher reads your note.',
+  'We call you back — usually the same day.',
+  'No pressure. We tell you straight if we’re the right fit.',
+]
 
 export function ContactSection() {
-  const [formState, setFormState] = useState({ name: '', email: '', message: '', submitted: false })
-  const [isLoading, setIsLoading] = useState(false)
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsLoading(true)
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-
-    setFormState({ ...formState, submitted: true })
-    setIsLoading(false)
-
-    // Reset after 3 seconds
+    setStatus('sending')
+    await new Promise((r) => setTimeout(r, 900))
+    setStatus('sent')
     setTimeout(() => {
-      setFormState({ name: '', email: '', message: '', submitted: false })
-    }, 3000)
+      setForm({ name: '', email: '', message: '' })
+      setStatus('idle')
+    }, 3500)
   }
 
   return (
-    <section className="py-24 px-4 bg-gray-50">
+    <section id="contact" className="bg-gray-50 px-4 py-28 lg:px-8">
       <div className="container mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-5xl font-clash font-bold mb-4">Get in Touch</h2>
-          <p className="text-lg text-gray-600">Our dispatch team is available 24/7 to answer your questions.</p>
-        </motion.div>
+        <div className="mb-14 max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-amber">Get in touch</p>
+          <h2 className="mt-3 font-clash text-4xl font-bold md:text-5xl">Talk to a real dispatcher.</h2>
+          <p className="mt-4 text-lg leading-relaxed text-gray-600">
+            No call centers, no runaround. A real person who knows freight — available 24/7.
+          </p>
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid gap-12 lg:grid-cols-2">
           {/* Form */}
-          <motion.form
-            onSubmit={handleSubmit}
-            className="space-y-6"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-semibold mb-2">Name</label>
+              <label className="mb-2 block text-sm font-semibold" htmlFor="cf-name">Name</label>
               <input
+                id="cf-name"
                 type="text"
-                value={formState.name}
-                onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-amber focus:outline-none transition"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition focus:border-amber focus:outline-none"
                 placeholder="Your name"
                 required
               />
             </div>
-
             <div>
-              <label className="block text-sm font-semibold mb-2">Email</label>
+              <label className="mb-2 block text-sm font-semibold" htmlFor="cf-email">Email or phone</label>
               <input
-                type="email"
-                value={formState.email}
-                onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-amber focus:outline-none transition"
-                placeholder="your@email.com"
+                id="cf-email"
+                type="text"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition focus:border-amber focus:outline-none"
+                placeholder="Best way to reach you"
                 required
               />
             </div>
-
             <div>
-              <label className="block text-sm font-semibold mb-2">Message</label>
+              <label className="mb-2 block text-sm font-semibold" htmlFor="cf-message">What do you run?</label>
               <textarea
-                value={formState.message}
-                onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                id="cf-message"
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
                 rows={5}
-                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-amber focus:outline-none transition resize-none"
-                placeholder="How can we help?"
+                className="w-full resize-none rounded-lg border border-gray-200 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition focus:border-amber focus:outline-none"
+                placeholder="Your truck, your lanes, and where you run."
                 required
               />
             </div>
+            <button
+              type="submit"
+              disabled={status !== 'idle'}
+              className="w-full rounded-full bg-ink px-6 py-3 font-medium text-white transition-colors hover:bg-ink-dark disabled:opacity-70"
+            >
+              {status === 'sending' ? 'Sending…' : status === 'sent' ? 'Message sent ✓' : 'Talk to a dispatcher'}
+            </button>
+          </form>
 
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <MagneticButton
-                variant="primary"
-                disabled={isLoading || formState.submitted}
-                className="w-full"
-              >
-                {isLoading ? 'Sending...' : formState.submitted ? 'Message Sent! ✓' : 'Send Message'}
-              </MagneticButton>
-            </motion.div>
-          </motion.form>
+          {/* Info + what happens next */}
+          <div className="space-y-5">
+            {info.map((item) => {
+              const inner = (
+                <>
+                  <p className="text-sm text-gray-500">{item.label}</p>
+                  <p className="mt-1 text-lg font-bold text-ink">{item.value}</p>
+                </>
+              )
+              return item.href ? (
+                <a key={item.label} href={item.href} className="block rounded-xl border border-gray-200 bg-white p-6 transition-colors hover:border-amber/50">
+                  {inner}
+                </a>
+              ) : (
+                <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-6">{inner}</div>
+              )
+            })}
 
-          {/* Contact Info + Radar */}
-          <motion.div
-            className="space-y-8"
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            {/* Info Cards */}
-            {[
-              { label: 'Call', value: '+1 (800) 555-1234', href: 'tel:+18005551234' },
-              { label: 'Email', value: 'dispatch@freightflow.com', href: 'mailto:dispatch@freightflow.com' },
-              { label: 'Hours', value: '24/7 Dispatch Available', href: null },
-            ].map((item, idx) => (
-              <motion.div
-                key={idx}
-                className="glass rounded-lg p-6 border border-gray-200 hover:border-amber/50 transition cursor-pointer"
-                whileHover={{ borderColor: '#FF8A00' }}
-                onClick={() => item.href && window.open(item.href)}
-              >
-                <p className="text-sm text-gray-600 mb-2">{item.label}</p>
-                <p className="text-lg font-bold text-amber">{item.value}</p>
-              </motion.div>
-            ))}
-
-            {/* Radar visual */}
-            <div className="glass rounded-lg p-8 border border-gray-200 flex items-center justify-center h-64">
-              <motion.div
-                className="relative w-32 h-32"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-              >
-                {[0, 1, 2, 3].map((ring) => (
-                  <motion.div
-                    key={ring}
-                    className="absolute inset-0 border border-amber rounded-full"
-                    style={{
-                      opacity: 0.3 - ring * 0.07,
-                      transform: `scale(${1 - ring * 0.15})`,
-                    }}
-                  />
+            <div className="rounded-2xl border border-gray-200 bg-white p-6">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-gray-500">What happens next</p>
+              <ol className="space-y-3">
+                {nextSteps.map((s, i) => (
+                  <li key={i} className="flex gap-3 text-sm text-gray-700">
+                    <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-ink text-xs font-bold text-white">{i + 1}</span>
+                    <span className="leading-relaxed">{s}</span>
+                  </li>
                 ))}
-
-                {/* Truck dots */}
-                {[0, 90, 180, 270].map((angle) => (
-                  <motion.div
-                    key={angle}
-                    className="absolute w-2 h-2 bg-amber rounded-full"
-                    style={{
-                      top: '50%',
-                      left: '50%',
-                      transform: `rotate(${angle}deg) translateY(-32px)`,
-                    }}
-                    animate={{ opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  />
-                ))}
-
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-2 h-2 bg-amber rounded-full" />
-                </div>
-              </motion.div>
+              </ol>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

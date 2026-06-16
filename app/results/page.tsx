@@ -1,152 +1,104 @@
-'use client'
+import React from 'react'
+import Link from 'next/link'
+import { ScrollReveal } from '@/components/scroll-reveal'
 
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { TestimonialsCarousel } from '@/components/sections/testimonials-carousel'
-
-const wins = [
-  { lane: 'ATL → DAL', rate: '$2.85/mi', rpM: '285¢', truck: 'Semi', revenue: '$3,420', days: '4.2 days' },
-  { lane: 'PHX → LAX', rate: '$1.95/mi', rpM: '195¢', truck: 'Box', revenue: '$1,755', days: '2.1 days' },
-  { lane: 'DEN → Houston', rate: '$4.50/mi', rpM: '450¢', truck: 'Hotshot', revenue: '$2,700', days: '1.2 days' },
-  { lane: 'CHI → MIA', rate: '$2.72/mi', rpM: '272¢', truck: 'Semi', revenue: '$3,264', days: '5.1 days' },
-  { lane: 'SEA → PDX', rate: '$1.80/mi', rpM: '180¢', truck: 'Box', revenue: '$1,620', days: '1.8 days' },
-  { lane: 'NYC → BOS', rate: '$3.25/mi', rpM: '325¢', truck: 'Semi', revenue: '$1,950', days: '2.4 days' },
+const spotlights = [
+  {
+    name: 'Marcus Johnson',
+    role: 'Dedicated-lane driver',
+    rig: '2018 Freightliner Cascadia · Dry van',
+    experience: '18 years OTR',
+    quote:
+      'I was tired of chasing rates on the board. They set me up on a regional produce lane — same shippers, predictable schedule. I’m home more, and I actually know my week.',
+    benefit: 'Home time & predictability',
+    accent: '#FF8A00',
+  },
+  {
+    name: 'Sarah Chen',
+    role: 'Regional box-truck operator',
+    rig: '26-ft box · LTL & partials',
+    experience: '6 years',
+    quote:
+      'No more dead miles between gigs. They built me a route I can plan around — and when a stop went sideways, somebody actually picked up the phone.',
+    benefit: 'Steady routes, fewer empty miles',
+    accent: '#22D3EE',
+  },
+  {
+    name: 'James Rodriguez',
+    role: 'Hotshot owner-operator',
+    rig: 'Ram 3500 + gooseneck',
+    experience: '9 years',
+    quote:
+      'They never push me onto a load I don’t want. The broker relationships are clearly real — the moves that fit come to me, not the other way around.',
+    benefit: 'The right loads, no pressure',
+    accent: '#EF4444',
+  },
+  {
+    name: 'Dave Whitman',
+    role: 'Power-only carrier',
+    rig: 'Day cab · Power-only',
+    experience: '22 years',
+    quote:
+      'After two dispatchers who treated my truck like a number, this is night and day. A real person who knows my name and how I run.',
+    benefit: 'A real relationship',
+    accent: '#FF8A00',
+  },
 ]
 
-const filters = ['All', 'Semi', 'Box', 'Hotshot']
-
 export default function ResultsPage() {
-  const [selectedFilter, setSelectedFilter] = useState('All')
-
-  const filteredWins = wins.filter((win) => selectedFilter === 'All' || win.truck === selectedFilter)
-
   return (
     <main className="bg-gray-50">
       {/* Hero */}
-      <section className="pt-36 pb-20 px-4 bg-gradient-to-b from-white to-gray-50">
-        <motion.div
-          className="container mx-auto text-center max-w-2xl"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <h1 className="text-5xl md:text-6xl font-clash font-bold mb-4">Real Loads. Real Money.</h1>
+      <section className="bg-gradient-to-b from-white to-gray-50 px-4 pb-20 pt-36 lg:px-8">
+        <div className="container mx-auto max-w-2xl text-center">
+          <h1 className="mb-4 font-clash text-5xl font-bold md:text-6xl">Real carriers. Real partnerships.</h1>
           <p className="text-lg text-gray-600">
-            See the loads our carriers are getting and the rates they're earning, updated in real-time.
+            We don’t post a leaderboard of cherry-picked numbers. We’d rather show you the drivers — what they run, and what changed when a
+            real dispatcher had their back.
           </p>
-        </motion.div>
+        </div>
       </section>
 
-      {/* Testimonials */}
-      <TestimonialsCarousel />
-
-      {/* Wins Board */}
-      <section className="py-24 px-4 border-y border-gray-200">
+      {/* Carrier Spotlights */}
+      <section className="border-y border-gray-200 px-4 py-24 lg:px-8">
         <div className="container mx-auto">
-          <motion.div
-            className="text-center mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl font-clash font-bold mb-4">Recent Loads</h2>
-            <p className="text-gray-600">Loads dispatched in the last 7 days</p>
-          </motion.div>
+          <ScrollReveal className="mb-12 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-amber">Carrier spotlights</p>
+            <h2 className="mt-3 font-clash text-4xl font-bold">The people behind the trucks.</h2>
+          </ScrollReveal>
 
-          {/* Filters */}
-          <div className="flex justify-center gap-3 mb-8 flex-wrap">
-            {filters.map((filter) => (
-              <motion.button
-                key={filter}
-                onClick={() => setSelectedFilter(filter)}
-                className="px-4 py-2 rounded-lg border-2 transition-all text-sm font-semibold"
-                animate={{
-                  borderColor: selectedFilter === filter ? '#FF8A00' : 'rgba(0,0,0,0.12)',
-                  backgroundColor: selectedFilter === filter ? 'rgba(255,138,0,0.1)' : 'transparent',
-                }}
-              >
-                {filter}
-              </motion.button>
+          <div className="grid gap-6 md:grid-cols-2">
+            {spotlights.map((s, i) => (
+              <ScrollReveal key={s.name} delay={i * 0.08}>
+                <figure className="flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="font-clash text-xl font-bold">{s.name}</p>
+                      <p className="mt-1 text-sm font-semibold" style={{ color: s.accent }}>{s.role}</p>
+                    </div>
+                    <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">{s.experience}</span>
+                  </div>
+                  <p className="mt-2 text-sm text-gray-500">{s.rig}</p>
+                  <blockquote className="mt-5 flex-1 text-lg leading-relaxed text-gray-800">&ldquo;{s.quote}&rdquo;</blockquote>
+                  <figcaption className="mt-6 border-t border-gray-200 pt-5 text-sm">
+                    <span className="text-gray-500">What changed: </span>
+                    <span className="font-semibold text-ink">{s.benefit}</span>
+                  </figcaption>
+                </figure>
+              </ScrollReveal>
             ))}
           </div>
-
-          {/* Grid */}
-          <motion.div
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-4"
-            layout
-          >
-            {filteredWins.map((win, idx) => (
-              <motion.div
-                key={`${win.lane}-${idx}`}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ delay: idx * 0.05 }}
-                className="glass rounded-lg p-4 border border-gray-200 hover:border-amber/50 transition cursor-pointer group"
-                whileHover={{ borderColor: '#FF8A00', scale: 1.02 }}
-              >
-                <div className="space-y-3">
-                  {/* Lane */}
-                  <div>
-                    <p className="text-xs text-gray-500 uppercase">Lane</p>
-                    <p className="font-bold text-lg">{win.lane}</p>
-                  </div>
-
-                  {/* Rate & RPM */}
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <p className="text-xs text-gray-500">Rate</p>
-                      <p className="font-bold text-amber">{win.rate}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-500">RPM</p>
-                      <p className="font-bold text-amber">{win.rpM}</p>
-                    </div>
-                  </div>
-
-                  {/* Truck Type */}
-                  <div className="pt-2 border-t border-gray-200">
-                    <p className="text-xs text-gray-600">{win.truck} Truck</p>
-                  </div>
-
-                  {/* Revenue & Time */}
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-gray-200">
-                    <div>
-                      <p className="text-xs text-gray-500">Gross</p>
-                      <p className="font-bold text-cyan">{win.revenue}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-500">Time</p>
-                      <p className="font-bold text-cyan">{win.days}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Hover indicator */}
-                <motion.div
-                  className="absolute inset-0 rounded-lg border border-amber opacity-0 pointer-events-none"
-                  initial={{ opacity: 0 }}
-                  whileHover={{ opacity: 0.2 }}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-4 bg-gradient-to-b from-gray-50 to-white text-center">
-        <motion.div
-          className="container mx-auto max-w-2xl"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-4xl font-clash font-bold mb-6">Ready to Earn Like This?</h2>
-          <a href="/dispatch" className="inline-block px-8 py-3 bg-amber text-black font-bold rounded-lg hover:bg-amber-light transition">
-            Get Dispatched Today
-          </a>
-        </motion.div>
+      <section className="bg-gradient-to-b from-gray-50 to-white px-4 py-24 text-center lg:px-8">
+        <div className="container mx-auto max-w-2xl">
+          <h2 className="mb-6 font-clash text-4xl font-bold">Want a story like theirs?</h2>
+          <Link href="/dispatch" className="inline-block rounded-full bg-ink px-8 py-4 text-lg font-medium text-white transition-colors hover:bg-ink-dark">
+            Talk to a dispatcher
+          </Link>
+        </div>
       </section>
     </main>
   )

@@ -19,6 +19,12 @@ const trucks = ['semis', 'box-trucks', 'hotshots']
 const trailerOptions = ['Dry Van', 'Flatbed', 'Refrigerated', 'Tanker']
 const regions = ['Northeast', 'Southeast', 'Midwest', 'Southwest', 'West', 'Northwest']
 const operationTypes = ['existing-authority', 'new-authority']
+const priorityOptions = [
+  { id: 'steady-miles', label: 'Steady miles' },
+  { id: 'home-time', label: 'More home time' },
+  { id: 'specific-lanes', label: 'Specific lanes' },
+  { id: 'fewer-empty-miles', label: 'Fewer empty miles' },
+]
 
 interface DispatchWizardProps {
   onSuccess?: (data: DispatchFormData) => void
@@ -208,19 +214,28 @@ export function DispatchWizard({ onSuccess }: DispatchWizardProps) {
       case 4:
         return (
           <motion.div key="step4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <h2 className="text-2xl font-clash font-bold mb-6">Your Goals</h2>
+            <h2 className="text-2xl font-clash font-bold mb-2">What matters most?</h2>
+            <p className="text-gray-600 mb-6">No wrong answer — it just helps us match the right freight.</p>
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-semibold mb-3">Target Weekly Gross: ${formData.targetWeeklyGross}</label>
-                <input
-                  type="range"
-                  min="500"
-                  max="10000"
-                  step="100"
-                  {...register('targetWeeklyGross', { valueAsNumber: true })}
-                  className="w-full h-2 rounded-lg appearance-none cursor-pointer"
-                  style={{ background: 'linear-gradient(to right, #FF8A00, #FF8A00) no-repeat' }}
-                />
+                <label className="block text-sm font-semibold mb-3">Your top priority right now</label>
+                <div className="grid grid-cols-2 gap-3">
+                  {priorityOptions.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setValue('priority', opt.id as any)}
+                      className="p-3 rounded-lg border-2 transition-all text-sm text-left"
+                      style={{
+                        borderColor: formData.priority === opt.id ? '#FF8A00' : 'rgba(0,0,0,0.12)',
+                        backgroundColor: formData.priority === opt.id ? 'rgba(255,138,0,0.05)' : 'transparent',
+                      }}
+                    >
+                      {opt.label}
+                      {formData.priority === opt.id && <span className="ml-2">✓</span>}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div>

@@ -1,8 +1,5 @@
-'use client'
-
 import React from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 
 const columns = [
   {
@@ -16,32 +13,28 @@ const columns = [
   {
     title: 'Company',
     links: [
-      { href: '/results', label: 'Results' },
+      { href: '/results', label: 'Carrier Spotlights' },
       { href: '/contact', label: 'Contact' },
-      { href: '/dispatch', label: 'Get Dispatched' },
+      { href: '/dispatch', label: 'Talk to a Dispatcher' },
     ],
   },
 ]
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-gray-200 bg-gray-50 overflow-hidden">
-      {/* Glow accent */}
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[60rem] -translate-x-1/2 rounded-full bg-amber/5 blur-3xl" />
-
-      <div className="container mx-auto px-4 lg:px-8 py-16">
+    <footer className="border-t border-gray-200 bg-gray-50">
+      <div className="container mx-auto px-4 py-16 lg:px-8">
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
-          {/* Brand */}
           <div>
             <Link href="/" className="font-clash text-2xl font-bold tracking-tight">
               Freight<span className="text-amber">Flow</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-600">
-              Premium dispatch for owner-operators and small fleets. We hunt the loads, negotiate the rates, and handle
-              the paperwork — you drive and get paid.
+              Honest dispatch for owner-operators and small fleets since 2016. We work the brokers, build the lanes, and handle the
+              paperwork — you drive, and a real person has your back.
             </p>
             <div className="mt-6 flex items-center gap-3 font-mono text-xs text-gray-500">
-              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
               Dispatchers online 24/7
             </div>
           </div>
@@ -52,11 +45,7 @@ export function Footer() {
               <ul className="mt-4 space-y-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      data-cursor="hover"
-                      className="text-sm text-gray-600 transition-colors hover:text-amber"
-                    >
+                    <Link href={link.href} className="text-sm text-gray-600 transition-colors hover:text-amber">
                       {link.label}
                     </Link>
                   </li>
@@ -66,15 +55,7 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Animated divider road */}
-        <div className="relative mt-14 mb-8 h-px w-full bg-gray-200 overflow-hidden">
-          <motion.div
-            className="absolute top-0 h-px w-24 bg-gradient-to-r from-transparent via-amber to-transparent"
-            animate={{ x: ['-10%', '110%'] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
-            style={{ left: 0, right: 0 }}
-          />
-        </div>
+        <div className="mt-14 mb-8 h-px w-full bg-gray-200" />
 
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-gray-500 md:flex-row">
           <p>© {new Date().getFullYear()} FreightFlow LLC. All rights reserved.</p>

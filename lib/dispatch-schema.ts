@@ -18,8 +18,10 @@ export const DispatchFormSchema = z.object({
   trailerTypes: z.array(z.string()).min(1, 'Select at least one trailer type'),
   preferredRegions: z.array(z.string()).min(1, 'Select at least one region'),
 
-  // Step 4: Goals
-  targetWeeklyGross: z.number().min(500).max(10000),
+  // Step 4: What matters most
+  priority: z.enum(['steady-miles', 'home-time', 'specific-lanes', 'fewer-empty-miles'], {
+    errorMap: () => ({ message: 'Pick what matters most' }),
+  }),
   homeTimePreference: z.enum(['weekly', 'bi-weekly', 'monthly', 'flexible']),
 
   // Step 5: Contact
@@ -44,7 +46,7 @@ export const stepSchemas = {
     preferredRegions: true,
   }),
   4: DispatchFormSchema.pick({
-    targetWeeklyGross: true,
+    priority: true,
     homeTimePreference: true,
   }),
   5: DispatchFormSchema.pick({

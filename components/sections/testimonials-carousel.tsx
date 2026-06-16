@@ -1,112 +1,51 @@
-'use client'
-
-import React, { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import React from 'react'
+import { ScrollReveal } from '@/components/scroll-reveal'
 
 const testimonials = [
   {
     name: 'Marcus Johnson',
-    company: 'Johnson Semi-Trucking',
-    service: 'Semi-Trucks',
-    quote: 'Went from averaging $1,900/week to $2,600. The dispatch quality is unreal.',
-    metric: '+38% weekly gross',
-    rating: 5,
+    detail: '2018 Freightliner Cascadia · Dry van · Semi',
+    quote:
+      "I don't hunt load boards anymore. My dispatcher checks in, knows what I run, and finds freight that fits. It's like having someone in my corner who actually knows the business.",
   },
   {
     name: 'Sarah Chen',
-    company: 'Chen & Partners Logistics',
-    service: 'Box Trucks',
-    quote: 'No more dead miles. Every load is profitable and well-planned.',
-    metric: '15 loads/week avg',
-    rating: 5,
+    detail: '26-ft box · Regional · Box truck',
+    quote:
+      'No more feast or famine. They built me a regional route I can plan my week around — and when a stop went sideways, somebody actually picked up the phone.',
   },
   {
     name: 'James Rodriguez',
-    company: 'Rodriguez Hotshot Services',
-    service: 'Hotshots',
-    quote: 'Premium rates and consistent dispatch. This is what I was looking for.',
-    metric: '+52% weekly earnings',
-    rating: 5,
+    detail: 'Ram 3500 + gooseneck · Hotshot',
+    quote:
+      "They never push me onto a load I don't want. The freight that fits comes to me, and the broker relationships are clearly real. That's all I ever wanted from a dispatcher.",
   },
 ]
 
 export function TestimonialsCarousel() {
-  const [activeIdx, setActiveIdx] = useState(0)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % testimonials.length)
-    }, 5000)
-    return () => clearInterval(interval)
-  }, [])
-
   return (
-    <section className="py-24 px-4 bg-gradient-to-b from-white to-gray-50">
+    <section className="bg-gradient-to-b from-white to-gray-50 px-4 py-28 lg:px-8">
       <div className="container mx-auto">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-5xl font-clash font-bold mb-4">Carriers Are Earning More</h2>
-          <p className="text-lg text-gray-600">Real results from carriers using FreightFlow</p>
-        </motion.div>
+        <ScrollReveal className="mb-14 max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-amber">Straight from the cab</p>
+          <h2 className="mt-3 font-clash text-4xl font-bold md:text-5xl">What carriers actually say.</h2>
+        </ScrollReveal>
 
-        {/* Carousel */}
-        <div className="max-w-2xl mx-auto">
-          <AnimatePresence mode="wait">
-          <motion.div
-            key={activeIdx}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35 }}
-            className="glass rounded-xl p-8 md:p-12 border border-amber/30 min-h-80"
-          >
-            {/* Stars */}
-            <div className="flex gap-1 mb-6">
-              {[...Array(testimonials[activeIdx].rating)].map((_, i) => (
-                <span key={i} className="text-amber text-lg">
-                  ★
-                </span>
-              ))}
-            </div>
-
-            {/* Quote */}
-            <p className="text-2xl font-clash font-semibold mb-8 text-gray-900">
-              "{testimonials[activeIdx].quote}"
-            </p>
-
-            {/* Author */}
-            <div className="space-y-2 mb-6 pb-6 border-b border-gray-200">
-              <p className="font-bold text-lg">{testimonials[activeIdx].name}</p>
-              <p className="text-sm text-gray-600">{testimonials[activeIdx].company}</p>
-            </div>
-
-            {/* Metric */}
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">{testimonials[activeIdx].service}</span>
-              <span className="text-amber font-bold">{testimonials[activeIdx].metric}</span>
-            </div>
-          </motion.div>
-          </AnimatePresence>
-
-          {/* Navigation Dots */}
-          <div className="flex justify-center gap-3 mt-8">
-            {testimonials.map((_, idx) => (
-              <motion.button
-                key={idx}
-                onClick={() => setActiveIdx(idx)}
-                className="h-2 rounded-full transition-all"
-                animate={{
-                  width: activeIdx === idx ? 24 : 8,
-                  backgroundColor: activeIdx === idx ? '#FF8A00' : 'rgba(0,0,0,0.15)',
-                }}
-              />
-            ))}
-          </div>
+        <div className="grid gap-6 lg:grid-cols-3">
+          {testimonials.map((t, i) => (
+            <ScrollReveal key={t.name} delay={i * 0.1}>
+              <figure className="flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+                <div className="mb-5 text-amber" aria-hidden>
+                  ★★★★★
+                </div>
+                <blockquote className="text-lg leading-relaxed text-gray-800">&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption className="mt-6 border-t border-gray-200 pt-5">
+                  <p className="font-bold text-gray-900">{t.name}</p>
+                  <p className="mt-1 text-sm text-gray-500">{t.detail}</p>
+                </figcaption>
+              </figure>
+            </ScrollReveal>
+          ))}
         </div>
       </div>
     </section>

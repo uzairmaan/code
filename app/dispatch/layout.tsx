@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Get Dispatched — Start in Minutes',
+  title: 'Talk to a Dispatcher',
   description:
-    'Get dispatched with FreightFlow in minutes. Tell us your truck, lanes, and goals — our dispatchers find top-paying loads and negotiate the rates. 24/7 support, no forced dispatch.',
+    'Tell us how you run — your truck, your lanes, your home time. A real dispatcher takes it from there. No forced loads, no contracts, no fairy-tale numbers. 24/7 support since 2016.',
   alternates: { canonical: '/dispatch' },
   openGraph: {
-    title: 'Get Dispatched — Start in Minutes | FreightFlow',
-    description: 'Tell us your truck, lanes, and goals. We find the loads and negotiate the rates.',
+    title: 'Talk to a Dispatcher | FreightFlow',
+    description: 'Tell us how you run. A real person takes it from there — no forced loads, no contracts.',
     url: '/dispatch',
     images: ['/services/hotshots.jpg'],
   },

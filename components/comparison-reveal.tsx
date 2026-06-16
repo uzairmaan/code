@@ -97,7 +97,7 @@ export function ComparisonReveal({ points, accent }: ComparisonRevealProps) {
         }}
       >
         <p>
-          <strong>💡 The difference?</strong> We're not just a load board—we're your dispatch partner, handling logistics so you can focus on driving and earning.
+          <strong>The difference?</strong> A load board hands you a search bar. We hand you a person — working the brokers so you can focus on the road.
         </p>
       </motion.div>
     </motion.div>

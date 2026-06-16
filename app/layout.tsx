@@ -20,9 +20,10 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: [
-    'truck dispatch', 'truck dispatching service', 'semi truck dispatcher', 'box truck dispatch',
-    'hotshot dispatch', 'owner operator dispatch', 'OTR dispatch', 'freight dispatch service',
-    '24/7 truck dispatch', 'dispatch service for owner operators', 'load board negotiation',
+    'truck dispatch service', 'truck dispatcher for owner operators', 'semi truck dispatch service',
+    'box truck dispatch service', 'hotshot dispatch service', 'owner operator dispatch service',
+    'no forced loads dispatch', 'dedicated lanes dispatcher', '24/7 truck dispatch',
+    'dry van dispatch', 'reefer dispatch', 'flatbed dispatch', 'stepdeck dispatch', 'power only dispatch',
   ],
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
-    images: [{ url: OG_IMAGE, width: 1600, height: 893, alt: 'FreightFlow — premium truck dispatch above the clouds' }],
+    images: [{ url: OG_IMAGE, width: 1600, height: 893, alt: 'FreightFlow — honest truck dispatch for owner-operators' }],
   },
   twitter: {
     card: 'summary_large_image',

@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Results — Real Loads & Carrier Wins',
+  title: 'Carrier Spotlights — Real Owner-Operators',
   description:
-    'Real loads FreightFlow has dispatched for owner-operators: lanes, rates, RPM, and weekly gross across semi-trucks, box trucks, and hotshots. Real loads. Real money.',
+    'Real owner-operators dispatched by FreightFlow — what they run and what changed when a real dispatcher had their back. No leaderboards, no hype. Just honest partnerships across semis, box trucks, and hotshots.',
   alternates: { canonical: '/results' },
   openGraph: {
-    title: 'Results — Real Loads & Carrier Wins | FreightFlow',
-    description: 'Lanes, rates, RPM, and weekly gross from loads we have dispatched for carriers.',
+    title: 'Carrier Spotlights — Real Owner-Operators | FreightFlow',
+    description: 'The drivers behind the trucks, and what changed when a real dispatcher had their back.',
     url: '/results',
     images: ['/services/semis.jpg'],
   },
